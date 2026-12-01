@@ -12,7 +12,7 @@ import { Colors, Glow } from "@/constants/theme";
 import { buildVCard } from "@/utils/vcard";
 import { type Href } from "expo-router";
 import { useMemo } from "react";
-import { Image, Text, View } from "react-native";
+import { Alert, Image, Share, Text, View } from "react-native";
 import QRCode from "react-native-qrcode-svg";
 import { styles } from "./styles";
 
@@ -27,7 +27,6 @@ interface ProfileCardProps {
 	githubHandler?: string;
 	linkedInURL?: string;
 	portfolioURL?: string;
-	onShare?: () => void;
 	onMessage?: () => void;
 }
 
@@ -51,7 +50,6 @@ export const ProfileCard = ({
 	githubHandler,
 	linkedInURL,
 	portfolioURL,
-	onShare,
 	onMessage,
 }: ProfileCardProps) => {
 	const avatarText = initials ?? computeInitials(name);
@@ -69,6 +67,17 @@ export const ProfileCard = ({
 	);
 	const vcard = useMemo(() => buildVCard(vcardProfile), [vcardProfile]);
 
+	const handleShare = async () => {
+		const lines = [`${name} — ${role}`];
+		if (email) lines.push(email);
+		if (portfolioURL) lines.push(portfolioURL);
+		try {
+			await Share.share({ message: lines.join("\n"), title: name });
+		} catch (_) {
+			Alert.alert("Error", "Failed to share profile. Please try again.");
+		}
+	};
+
 	return (
 		<View style={styles.container}>
 			<View style={styles.header}>
@@ -78,7 +87,7 @@ export const ProfileCard = ({
 					backgroundColor={Colors.accentTintSoft}
 					borderColor={Colors.accent}
 					boxShadow={Glow.glowSoft}
-					onPress={onShare}
+					onPress={handleShare}
 					accessibilityLabel='Share card'
 				>
 					<ShareIcon color={Colors.accent} size={20} />
