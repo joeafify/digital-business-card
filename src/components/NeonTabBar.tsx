@@ -1,4 +1,4 @@
-import { Colors, Fonts, Radii, TextGlow } from "@/constants/theme";
+import { Colors, Fonts, Radii, Spacing, TextGlow } from "@/constants/theme";
 import { Tabs } from "expo-router";
 import type { ComponentProps } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -83,6 +83,7 @@ export const NeonTabBar = ({
 const styles = StyleSheet.create({
 	container: {
 		paddingHorizontal: 16,
+		marginTop: Spacing.three,
 		backgroundColor: "transparent",
 	},
 	pill: {

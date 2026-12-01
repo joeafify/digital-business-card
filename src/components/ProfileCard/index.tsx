@@ -3,15 +3,17 @@ import {
 	GithubIcon,
 	LinkedInIcon,
 	MessageSquareIcon,
-	QrCodeIcon,
 	ShareIcon,
 	UserPlusIcon,
 } from "@/components/icons";
 import { IconTile } from "@/components/ui/IconTile";
 import { NeonButton } from "@/components/ui/NeonButton";
 import { Colors, Glow } from "@/constants/theme";
+import { buildVCard } from "@/utils/vcard";
 import { type Href } from "expo-router";
+import { useMemo } from "react";
 import { Image, Text, View } from "react-native";
+import QRCode from "react-native-qrcode-svg";
 import { styles } from "./styles";
 
 interface ProfileCardProps {
@@ -19,13 +21,13 @@ interface ProfileCardProps {
 	role: string;
 	profileImage?: { uri: string };
 	email: string;
+	phone?: string;
 	pitch?: string;
 	initials?: string;
 	githubHandler?: string;
 	linkedInURL?: string;
 	portfolioURL?: string;
 	onShare?: () => void;
-	onSaveContact?: () => void;
 	onMessage?: () => void;
 }
 
@@ -42,6 +44,7 @@ export const ProfileCard = ({
 	name,
 	role,
 	email,
+	phone,
 	profileImage,
 	pitch = "[One-line pitch: what you build and who for]",
 	initials,
@@ -49,10 +52,22 @@ export const ProfileCard = ({
 	linkedInURL,
 	portfolioURL,
 	onShare,
-	onSaveContact,
 	onMessage,
 }: ProfileCardProps) => {
 	const avatarText = initials ?? computeInitials(name);
+	const vcardProfile = useMemo(
+		() => ({
+			name,
+			role,
+			email,
+			phone,
+			portfolioURL,
+			githubHandler,
+			linkedInURL,
+		}),
+		[name, role, email, phone, portfolioURL, githubHandler, linkedInURL],
+	);
+	const vcard = useMemo(() => buildVCard(vcardProfile), [vcardProfile]);
 
 	return (
 		<View style={styles.container}>
@@ -92,8 +107,14 @@ export const ProfileCard = ({
 			</View>
 
 			<View style={styles.qrCard}>
-				<View style={styles.qrPlaceholder}>
-					<QrCodeIcon color={Colors.accent} size={44} strokeWidth={1.6} />
+				<View style={styles.qrFrame}>
+					<QRCode
+						value={vcard}
+						size={88}
+						color={Colors.accent}
+						backgroundColor='transparent'
+						ecl='M'
+					/>
 				</View>
 				<View style={styles.qrText}>
 					<Text style={styles.qrEyebrow}>SCAN TO CONNECT</Text>
@@ -104,13 +125,17 @@ export const ProfileCard = ({
 			</View>
 
 			<View style={styles.actionRow}>
-				<NeonButton
-					variant='filled'
-					icon={<UserPlusIcon color={Colors.bg} size={18} strokeWidth={2.2} />}
-					onPress={onSaveContact}
-				>
-					Save contact
-				</NeonButton>
+				{phone && (
+					<NeonButton
+						variant='filled'
+						icon={
+							<UserPlusIcon color={Colors.bg} size={18} strokeWidth={2.2} />
+						}
+						href={`tel:${phone.replace(/\s+/g, "")}` as Href}
+					>
+						Save contact
+					</NeonButton>
+				)}
 				<NeonButton
 					variant='outlined'
 					icon={

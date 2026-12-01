@@ -96,16 +96,15 @@ export const styles = StyleSheet.create({
 		alignItems: "center",
 		gap: 18,
 	},
-	qrPlaceholder: {
+	qrFrame: {
 		width: 96,
 		height: 96,
-		borderRadius: 12,
 		backgroundColor: Colors.inputBg,
 		borderWidth: 1,
-		borderStyle: "dashed",
 		borderColor: Colors.accent,
 		alignItems: "center",
 		justifyContent: "center",
+		boxShadow: Glow.glowSoft,
 	},
 	qrText: {
 		flex: 1,
