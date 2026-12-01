@@ -64,8 +64,8 @@ export const UserPlusIcon = createIcon(
 	<>
 		<Path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2' />
 		<Circle cx={12} cy={7} r={4} />
-		<Line x1={19} y1={8} x2={19} y2={14} />
-		<Line x1={22} y1={11} x2={16} y2={11} />
+		<Line x1={20.5} y1={9} x2={20.5} y2={13} />
+		<Line x1={22.5} y1={11} x2={18} y2={11} />
 	</>,
 );
 
