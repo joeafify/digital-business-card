@@ -1,5 +1,5 @@
+import { CodeIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { Link, type Href } from "expo-router";
-import { CodeXml, Mail, UsersCollaboration } from "lucide-react-native";
 import { Image, Text, View } from "react-native";
 import { styles } from "./styles";
 
@@ -29,19 +29,19 @@ export const ProfileCard = ({
 			</View>
 			<View style={styles.contactInfo}>
 				<Link href={`mailto:${email}` as Href} style={styles.contactText}>
-					<Mail stroke='#00FF00' />
+					<MailIcon color='#00FF00' />
 				</Link>
 				{githubHandler && (
 					<Link
 						href={`https://github.com/${githubHandler}` as Href}
 						style={styles.contactText}
 					>
-						<CodeXml stroke='#00FF00' />
+						<CodeIcon color='#00FF00' />
 					</Link>
 				)}
 				{socialMediaURL && (
 					<Link href={socialMediaURL as Href} style={styles.contactText}>
-						<UsersCollaboration stroke='#00FF00' />
+						<LinkedInIcon color='#00FF00' />
 					</Link>
 				)}
 			</View>

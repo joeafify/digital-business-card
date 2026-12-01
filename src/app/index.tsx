@@ -29,6 +29,5 @@ const styles = StyleSheet.create({
 		paddingLeft: Spacing.four,
 		paddingBottom: Spacing.four * 2,
 		paddingTop: Spacing.four * 2,
-		backgroundColor: "#111",
 	},
 });
